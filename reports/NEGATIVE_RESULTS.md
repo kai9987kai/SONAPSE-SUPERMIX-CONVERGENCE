@@ -1,0 +1,32 @@
+# Negative, inconclusive and retracted results (preserved)
+
+Numbers come from `reports/*_RESULTS.md`. OOD = held-out maze family, ID = in-distribution families. Chance R@1 = 1/300 = 0.003.
+
+## RETRACTION — the first pilot's headline was caused by a bug
+The first pilot (`pilot_v1_failed/`, `pilot_buggy_whitening/`, `*_buggy_whitening/` — all kept unchanged) reported that whitened-JEPA encoders aligned **worse than random frozen encoders** (CKA 0.32 vs 0.54, R@1 at chance). That conclusion is **withdrawn**. The whitening step used an absolute ridge (`eps=1e-3`), so an encoder could drive the loss toward zero simply by shrinking its outputs far below `eps` — no real anti-collapse constraint. The v2 diagnostic caught it (latents with std ≈0.001, effective rank ≈2). After switching to a scale-relative ridge (regression test `test_whitening_loss_is_scale_invariant`), the 5-seed v1 pilot and the cross-architecture phase were re-run; those are the numbers now in `reports/`. A related absolute-ridge defect in CCA (values ≈0) was fixed at the same time.
+Lesson: a "no convergence" result from a new objective is first evidence about the objective's implementation.
+
+## RETRACTION 2 — v2 spatial-JEPA results reflect a positional shortcut
+In the v2 spatial design, 99.9% of the "good" JEPA latent variance was explained by grid position alone (random encoder: 38%). Positives are matched cell by cell, so a state-independent position code is perfectly invariant across views and minimises the whitened loss without encoding the world. Item 6 below therefore says nothing about JEPA as such; it describes a degenerate solution. The v2 numbers are kept in `experiments/results/spatial_pilot/`. Fix: position-centred whitening (`*_pc`, regression test `test_position_centring_removes_pure_position_code`).
+
+## v3 negative and inconclusive results (3 seeds, `SPATIAL_V3_RESULTS.md`)
+11. **Position-centred JEPA is still useless for the policy** (native 0.15 = constant action). It distinguishes wall from floor but drops isolated cells: under random single-cell occlusion, spatially correlated structure is more view-invariant than an isolated agent/resource cell, so the invariance objective ranks rare cells last. Not a capacity problem (same at C=32, exploratory). Rarity weighting alone did not change this.
+12. **Adding JEPA to a reconstruction objective hurt.** JEPA (pc) + rarity weights + reconstruction vs reconstruction alone: aligned balanced recall 0.55 vs 0.92 (OOD), transfer 0.14 vs 0.64 (ID, p=4e-4), vision encoder's own policy 0.48 vs 0.83 (ID).
+13. **Orthogonal adapters fail on rare cells.** Even with encoders that keep rare cells, a (weighted) rotation recovers fewer of them than a rarity-weighted general linear map (ae_irw OOD balanced recall 0.74 vs 0.92); the two latent spaces are not rotation-equivalent for sparse content.
+14. **No OOD transfer claim.** The best condition (ae_irw) transfers at 0.51 on held-out mazes vs random walk 0.45 (p=0.38); it beats its shuffled-calibration control (p=0.04) only.
+15. **Supervised positive control still transfers poorly** (ID 0.49 vs native 0.72; OOD 0.32 < random walk 0.45), despite balanced aligned recall 0.88.
+16. **Selection caveat:** the v3 variants were chosen after single-seed calibration-pool diagnostics on seed 0; seed 0 is included in the 3-seed results. Treat v3 as exploratory.
+
+## Still negative or inconclusive (fixed objective)
+1. **Held-out layout family is weak.** On OOD mazes, JEPA good views reach R@1 0.039 (≈12× chance, above random 0.013 and shuffled 0.006) with CKA 0.75, but effective rank is only ≈2.5 and 60% of seed-runs trip the collapse flag. The ID result (R@1 0.257) does not carry over strongly.
+2. **Independent training is far behind joint training.** Joint cross-modal training gets R@1 0.88 (OOD) / 0.98 (ID) vs 0.039 / 0.257 for independent JEPA (paired p<1e-6). Independence is the hard condition; shared-space training is what makes retrieval work.
+3. **Bad views collapse.** shift-aug latents collapse (effective rank ≈1.1, R@1 0.007–0.011). noise-aug partially collapses on the vision side (rank 2.3–4.8).
+4. **Temporal pairs ≈ good views** (R@1 0.254 vs 0.257 ID; 0.040 vs 0.039 OOD): no benefit from the post-hoc temporal design once the bug was fixed.
+5. **Frozen-policy transfer is not demonstrated in either latent design.**
+   - Vector latents + MLP head (v1): native success ≈0.06–0.13, below the random-walk baseline (0.44 OOD / 0.35 ID); a random-map adapter transfers about as well as the fitted one. Retention ratios are meaningless here.
+   - Spatial latents + CNN head (v2, headroom confirmed: oracle-state CNN policy 0.67 OOD / 0.89 ID vs random walk 0.45 / 0.35): the supervised positive control aligns almost perfectly (R@1 1.00, aligned-probe cell accuracy 0.98 vs majority 0.68) and native success is 0.54 / 0.71, **but transferred success is 0.29 / 0.16 — below the random walk — with shuffled-calibration and random-map adapters at 0.17 / 0.26 (OOD)**. So transfer beats its own controls only modestly and does not beat the random walk. Plausible but untested explanation: probe accuracy is dominated by wall/floor cells, while the policy depends on the few agent/resource/hazard cells.
+6. **[Superseded by Retraction 2 — positional shortcut]** **Spatial JEPA does not learn the task-relevant content.** With the fixed objective, spatial JEPA latents separate wall from floor but have zero linear recall of agent, resource and hazard cells (diagnostic, 1 seed; also for 16/32 channels). In the 3-seed run, JEPA "good" has R@1 at chance (0.003), probe ≤ majority, native policy 0.15 / 0.05 — equal to a constant-action policy. The whitened-invariance objective, as configured, preserves frequent structure and drops sparse structure.
+7. **Random frozen spatial nets are a strong baseline** for CKA (0.83) and sometimes R@1 (0.08 OOD, 0.20 ID); CKA alone is not a convergence criterion.
+8. **The shuffled-calibration control is weak for per-cell adapters**: the probe still reaches 0.93–0.95 because per-cell class statistics match across states. Treat it as a lower-bound control only.
+9. **Compression is only simulated** and measured on OOD retrieval: R@1 0.040 (FP32) → 0.040 (INT8) → 0.033 (INT4) → 0.007 (INT2, CKA 0.38). Policy-transfer success under quantisation is uninformative (no headroom).
+10. **Cross-architecture (3 seeds, OOD):** CKA 0.82 / 0.74 / 0.74 (MLP / GRU / sparse) with R@1 0.037 / 0.006 / 0.047; CIs overlap heavily. No architecture claim.

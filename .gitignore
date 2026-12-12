@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# redundant checkpoints (smoke tests; pre-fix buggy-whitening runs - their result JSON is kept)
+checkpoints/smoke/
+checkpoints/pilot_buggy_whitening/
+# confirmation run in progress: committed after the pre-registered analysis
+experiments/results/spatial_confirm_v3/spatial_seed*.json
+experiments/confirm_v3_campaign.log

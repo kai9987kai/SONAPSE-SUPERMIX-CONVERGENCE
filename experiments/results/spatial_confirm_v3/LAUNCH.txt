@@ -1,0 +1,4 @@
+Sat Dec 12 11:22:09 GMTST 2026
+886947948daca6c54e15f2e83d027f1c3e01dff913f1fe73b20d12b56c35c472 *src/sonapse_convergence/spatial.py
+269b093086d6c29405ccdaf99eb58a44f2a01dd94362b9b6eec37561f88536eb *src/sonapse_convergence/experiments.py
+07bad4ae93b34f2eb57d1f39d8d7e707f5fe0b18f601072d4c18d4e77a4c018d *src/sonapse_convergence/policy.py

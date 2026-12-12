@@ -1,0 +1,9 @@
+  seed 0 supervised: ood probe_aligned=0.981 nat=0.52 trans=0.27
+  seed 0 good: ood probe_aligned=0.541 nat=0.13 trans=0.15
+  seed 0 random: ood probe_aligned=0.679 nat=0.40 trans=0.19
+  seed 1 supervised: ood probe_aligned=0.966 nat=0.54 trans=0.30
+  seed 1 good: ood probe_aligned=0.551 nat=0.15 trans=0.15
+  seed 1 random: ood probe_aligned=0.682 nat=0.39 trans=0.24
+  seed 2 supervised: ood probe_aligned=0.988 nat=0.55 trans=0.29
+  seed 2 good: ood probe_aligned=0.551 nat=0.15 trans=0.15
+  seed 2 random: ood probe_aligned=0.684 nat=0.37 trans=0.27

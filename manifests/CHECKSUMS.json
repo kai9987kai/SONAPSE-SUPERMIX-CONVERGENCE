@@ -1,0 +1,69 @@
+{
+ "checkpoints/pilot\\good_mlp_seed0.pt": {
+  "sha256": "43b8068d78a1591fb68a934d2dd925f355be239f7ee1be375e510d1c8242e8b1",
+  "bytes": 1831845
+ },
+ "checkpoints/pilot\\good_mlp_seed1.pt": {
+  "sha256": "1197280dd0e57eefa3cba4a5469b1dbc23c0605e65b215893293eb3800d26b4f",
+  "bytes": 1831781
+ },
+ "checkpoints/pilot\\good_mlp_seed2.pt": {
+  "sha256": "d87261da388933eceef66a52f17c3bc4d4679cf141191815f7061c5ecb963aec",
+  "bytes": 1831781
+ },
+ "checkpoints/pilot\\good_mlp_seed3.pt": {
+  "sha256": "f378dec37cab3acdb8524a54feeecbd2772a66d08c4f0512835382a72d66832a",
+  "bytes": 1831845
+ },
+ "checkpoints/pilot\\good_mlp_seed4.pt": {
+  "sha256": "e255ec4aba1b0d14289ebeef654b76849590dd92c54933b4afad6a6c5554b619",
+  "bytes": 1831909
+ },
+ "experiments/results/pilot\\phase12_mlp_seed0.json": {
+  "sha256": "424d5a5eefda30fbf6e126e16c013820b421b5132c712beed0c2c326b80e0895",
+  "bytes": 41823
+ },
+ "experiments/results/pilot\\phase12_mlp_seed1.json": {
+  "sha256": "ebbd1229fc781250db8f3cbb61ca3c57dda27b7b453fb50bde4350b359fb50b9",
+  "bytes": 41752
+ },
+ "experiments/results/pilot\\phase12_mlp_seed2.json": {
+  "sha256": "75a3d116de3af026c2bd9551a7b30767b39279b56351c57e1c3b673504636185",
+  "bytes": 41884
+ },
+ "experiments/results/pilot\\phase12_mlp_seed3.json": {
+  "sha256": "eee8039f042ba66e81ff8f67c0db8d2e478f2569333c74fcf7f3940419783d3c",
+  "bytes": 41891
+ },
+ "experiments/results/pilot\\phase12_mlp_seed4.json": {
+  "sha256": "49bdccbb058ba47dec8f1ee71d8d85aabe0d81448c101f40d649d1664a1bee83",
+  "bytes": 41900
+ },
+ "experiments/results/pilot\\phase3_seed0.json": {
+  "sha256": "802bf8f911bf6f7ddeecac531e163aaf6104c85e74e3ea1f64a767a22535ecca",
+  "bytes": 6563
+ },
+ "experiments/results/pilot\\phase3_seed1.json": {
+  "sha256": "bbabeedcb2eb8fe1bda6fb173f9c988cc280c413e51078572a32ed2c61cec7a6",
+  "bytes": 6652
+ },
+ "experiments/results/pilot\\phase3_seed2.json": {
+  "sha256": "3a29717ea25417ebf3e5ad2e4b6b1b12fe79abceb9e2a50db509d9aba16cc623",
+  "bytes": 6587
+ },
+ "experiments/results/spatial_pilot\\spatial_seed0.json": {
+  "sha256": "273d6ca1e914464cdffe5a42bc41e3417b42c44cb6b3a93679a564f03102d8b0",
+  "bytes": 7700
+ },
+ "experiments/results/spatial_pilot\\spatial_seed1.json": {
+  "sha256": "6d28b06ecda592ad372a44e1443d23ec358ea784f2345f7f0a3fd48329f5dd8e",
+  "bytes": 7728
+ },
+ "experiments/results/spatial_pilot\\spatial_seed2.json": {
+  "sha256": "3772d088488ac200db434314648185508ed25dcb89b3e40b97369bc91caa3ef8",
+  "bytes": 7755
+ },
+ "experiments/results/spatial_pilot_v3/spatial_seed0.json": "4af60c541ba6a3826f43b72831cd8cf97de304ff33b30d763818c6e836f4be30",
+ "experiments/results/spatial_pilot_v3/spatial_seed1.json": "84df00f868405d4fdd1896d18e6adb6dcac8a2c93cb6fb3fbb5d3beb308ac657",
+ "experiments/results/spatial_pilot_v3/spatial_seed2.json": "143df9ccb0f8fb597eb5153e4c4388a1a0f0cabe8e5149d39b051ce6ba21c764"
+}
